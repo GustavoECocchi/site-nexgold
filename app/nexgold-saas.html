@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaaS Solutions — NexGold</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:       #d4a83c;
+      --gold-dim:   #a07830;
+      --gold-faint: rgba(212,168,60,0.08);
+      --gold-line:  rgba(212,168,60,0.15);
+      --gold-hover: rgba(212,168,60,0.1);
+      --text-bright:#f0d98a;
+      --text-mid:   #c9a040;
+      --text-muted: #6b4f22;
+      --text-dim:   #4a3318;
+      --bg:         #020205;
+      --bg-card:    rgba(8,6,14,0.85);
+      --bg-card2:   rgba(4,3,10,0.9);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-bright);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(212,168,60,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,168,60,0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+
+    .glow {
+      position: fixed; border-radius: 50%;
+      pointer-events: none; z-index: 0;
+    }
+    .glow-1 {
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(212,168,60,0.07) 0%, transparent 70%);
+      top: 5%; left: 50%; transform: translateX(-50%);
+    }
+    .glow-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(ellipse, rgba(80,50,160,0.04) 0%, transparent 70%);
+      top: 55%; right: -8%;
+    }
+
+    .page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+    /* NAV */
+    nav {
+      position: relative; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.75rem 2rem;
+      max-width: 1100px; margin: 0 auto;
+      border-bottom: .5px solid var(--gold-line);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600; color: var(--gold); letter-spacing: .04em;
+    }
+    .nav-tag {
+      font-size: 10px; font-weight: 400; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--text-dim); border: .5px solid var(--gold-line);
+      border-radius: 20px; padding: .25rem .75rem;
+    }
+
+    /* HERO */
+    .hero { padding: 7rem 0 5rem; text-align: center; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--text-dim); border: .5px solid var(--gold-line);
+      border-radius: 20px; padding: .3rem 1rem; margin-bottom: 2rem;
+    }
+    .hero-eyebrow span { color: var(--gold-dim); }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 600; line-height: 1.1;
+      color: var(--text-bright); margin-bottom: 1.5rem;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    .hero-sub {
+      font-size: 15px; font-weight: 300; color: var(--text-muted);
+      max-width: 520px; margin: 0 auto 3rem; line-height: 1.7;
+    }
+
+    .hero-quote {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-style: italic; color: var(--text-mid);
+      border-left: 1.5px solid var(--gold-dim);
+      padding: .5rem 0 .5rem 1.25rem;
+      text-align: left; max-width: 480px;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 2rem; padding-bottom: 1.25rem;
+      border-bottom: .5px solid var(--gold-line);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 600; color: var(--text-bright);
+    }
+    .section-label {
+      font-size: 10px; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--text-dim);
+    }
+
+    /* SPLIT */
+    .split {
+      display: grid; grid-template-columns: 1fr 1fr;
+      margin: 5rem 0;
+      border: .5px solid var(--gold-line);
+      border-radius: 16px; overflow: hidden;
+    }
+    .split-col {
+      background: var(--bg-card); padding: 2.5rem;
+    }
+    .split-col:first-child { border-right: .5px solid var(--gold-line); }
+
+    .split-col-label {
+      font-size: 10px; letter-spacing: .25em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .split-col:first-child .split-col-label { color: #7a3535; }
+    .split-col:last-child  .split-col-label { color: var(--gold-dim); }
+
+    .split-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600;
+      margin-bottom: 1.5rem; line-height: 1.3;
+    }
+    .split-col:first-child .split-title { color: #c47070; }
+    .split-col:last-child  .split-title { color: var(--text-bright); }
+
+    .item-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .item-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13px; font-weight: 300; color: var(--text-muted); line-height: 1.6;
+    }
+    .item-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 7px;
+    }
+    .split-col:first-child .item-dot { background: #7a3535; }
+    .split-col:last-child  .item-dot { background: var(--gold-dim); }
+
+    /* STEPS */
+    .steps-section { margin: 5rem 0; }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: .5px solid var(--gold-line);
+      border-radius: 16px; overflow: hidden;
+    }
+    .step-card {
+      background: var(--bg-card); padding: 2rem 1.5rem;
+      position: relative; transition: background .25s;
+    }
+    .step-card:not(:last-child) { border-right: .5px solid var(--gold-line); }
+    .step-card:hover { background: var(--gold-hover); }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 600;
+      color: rgba(212,168,60,0.12);
+      line-height: 1; margin-bottom: 1rem;
+    }
+    .step-name {
+      font-size: 13px; font-weight: 500; color: var(--text-mid);
+      margin-bottom: .5rem; letter-spacing: .02em;
+    }
+    .step-desc {
+      font-size: 12px; font-weight: 300;
+      color: var(--text-dim); line-height: 1.6;
+    }
+    .step-accent {
+      position: absolute; bottom: 0; left: 1.5rem;
+      height: 2px; width: 0; background: var(--gold-dim);
+      transition: width .3s ease;
+    }
+    .step-card:hover .step-accent { width: 36px; }
+
+    /* RESULTS */
+    .results-section { margin: 5rem 0; }
+    .results-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 14px; margin-top: 2rem;
+    }
+    .result-card {
+      background: var(--bg-card2);
+      border: .5px solid var(--gold-line);
+      border-radius: 14px; padding: 2rem 1.5rem;
+      transition: border-color .25s, transform .2s;
+    }
+    .result-card:hover {
+      border-color: rgba(212,168,60,0.4);
+      transform: translateY(-3px);
+    }
+    .result-icon {
+      width: 34px; height: 34px;
+      border: .5px solid var(--gold-line); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .result-icon svg {
+      width: 16px; height: 16px;
+      stroke: var(--gold-dim); fill: none;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .result-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--text-bright); margin-bottom: .5rem;
+    }
+    .result-desc {
+      font-size: 12px; font-weight: 300;
+      color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta-section {
+      margin: 5rem 0 6rem; text-align: center;
+      background: var(--bg-card);
+      border: .5px solid var(--gold-line);
+      border-radius: 20px; padding: 4.5rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute;
+      width: 300px; height: 180px;
+      background: radial-gradient(ellipse, rgba(212,168,60,0.07) 0%, transparent 70%);
+      top: 0; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .cta-label {
+      font-size: 10px; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--text-dim); margin-bottom: 1.25rem;
+    }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 600;
+      color: var(--text-bright); margin-bottom: .75rem; line-height: 1.2;
+    }
+    .cta-sub {
+      font-size: 13px; font-weight: 300; color: var(--text-muted);
+      margin-bottom: 2.5rem; line-height: 1.7;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #c49830, #8a6220);
+      border: none; border-radius: 10px; padding: .9rem 2.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px; font-weight: 500;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: #020205; cursor: pointer; text-decoration: none;
+      transition: opacity .2s, transform .15s;
+      position: relative; overflow: hidden;
+    }
+    .cta-btn::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+      pointer-events: none;
+    }
+    .cta-btn:hover  { opacity: .9; transform: translateY(-2px); }
+    .cta-btn:active { transform: scale(.98); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .split { grid-template-columns: 1fr; }
+      .split-col:first-child { border-right: none; border-bottom: .5px solid var(--gold-line); }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .step-card:nth-child(2) { border-right: none; }
+      .step-card:nth-child(3) { border-right: none; border-top: .5px solid var(--gold-line); }
+      .step-card:nth-child(4) { border-top: .5px solid var(--gold-line); }
+      .results-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.4rem; }
+    }
+
+    @media (max-width: 480px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card:not(:last-child) { border-right: none; border-bottom: .5px solid var(--gold-line); }
+      nav { padding: 1.25rem 1rem; }
+      .page { padding: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<nav>
+  <div class="nav-logo">NexGold</div>
+  <div class="nav-tag">SaaS Solutions</div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow"><span>02</span> — Soluções digitais</div>
+    <h1 class="hero-title">
+      Escala exige<br><em>sistema próprio.</em>
+    </h1>
+    <p class="hero-sub">
+      Ferramentas genéricas têm teto. Negócios que escalam de verdade constroem sua própria infraestrutura.
+    </p>
+    <blockquote class="hero-quote">
+      "Quem depende de ferramentas limita o próprio crescimento."
+    </blockquote>
+  </section>
+
+  <!-- PROBLEMA / SOLUÇÃO -->
+  <div class="split">
+    <div class="split-col">
+      <div class="split-col-label">Problema</div>
+      <div class="split-title">O que trava o crescimento</div>
+      <ul class="item-list">
+        <li><div class="item-dot"></div>Processos manuais que consomem tempo e multiplicam erros</li>
+        <li><div class="item-dot"></div>Dependência de ferramentas externas com limites que você não controla</li>
+        <li><div class="item-dot"></div>Falta de visibilidade e controle sobre a operação</li>
+      </ul>
+    </div>
+    <div class="split-col">
+      <div class="split-col-label">Solução</div>
+      <div class="split-title">O que a NexGold entrega</div>
+      <ul class="item-list">
+        <li><div class="item-dot"></div>Sistemas personalizados construídos para o seu modelo de negócio</li>
+        <li><div class="item-dot"></div>Arquitetura escalável que cresce junto com a operação</li>
+        <li><div class="item-dot"></div>Automação de processos críticos com controle total</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- COMO FUNCIONA -->
+  <section class="steps-section">
+    <div class="section-header">
+      <div class="section-title">Como funciona</div>
+      <div class="section-label">Processo</div>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-name">Diagnóstico técnico</div>
+        <div class="step-desc">Mapeamos sua operação, gargalos e oportunidades de automação.</div>
+        <div class="step-accent"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-name">Arquitetura do sistema</div>
+        <div class="step-desc">Desenhamos a solução ideal — escalável, segura e adaptada ao seu contexto.</div>
+        <div class="step-accent"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-name">Desenvolvimento</div>
+        <div class="step-desc">Entregas incrementais, feedback contínuo e total transparência no processo.</div>
+        <div class="step-accent"></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-name">Deploy e otimização</div>
+        <div class="step-desc">Lançamento, monitoramento e ajustes para máxima performance em produção.</div>
+        <div class="step-accent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="results-section">
+    <div class="section-header">
+      <div class="section-title">O que você ganha</div>
+      <div class="section-label">Resultado</div>
+    </div>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div class="result-title">Escala previsível</div>
+        <div class="result-desc">Infraestrutura que acompanha o crescimento sem travar a operação nem multiplicar custos.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="result-title">Redução de custos</div>
+        <div class="result-desc">Automação elimina retrabalho, reduz dependência de ferramentas pagas e aumenta a margem.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="result-title">Controle total</div>
+        <div class="result-desc">Você passa a ser dono da operação — dados, processos e decisões nas suas mãos.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-label">Próximo passo</div>
+    <h2 class="cta-title">Pronto para construir<br>seu sistema?</h2>
+    <p class="cta-sub">Diagnóstico técnico gratuito.<br>Sem compromisso, sem enrolação.</p>
+    <a href="nexgold-contato.html" class="cta-btn">Iniciar diagnóstico</a>
+  </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento NexGold</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #080603;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wrap {
+      min-height: 580px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.25rem;
+      position: relative;
+      overflow: hidden;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .bg-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(212,168,60,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,168,60,0.04) 1px, transparent 1px);
+      background-size: 52px 52px;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: absolute;
+      width: 500px; height: 260px;
+      background: radial-gradient(ellipse, rgba(212,168,60,0.09) 0%, transparent 70%);
+      top: 15%; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      position: relative; z-index: 1;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      font-size: 10px; letter-spacing: .3em;
+      text-transform: uppercase; color: #6b4f22;
+      margin-bottom: .6rem;
+    }
+
+    .title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 600;
+      color: #f0d98a; line-height: 1.2;
+    }
+
+    .title span { color: #d4a83c; }
+
+    .subtitle {
+      font-size: 12px; font-weight: 300;
+      color: #5a4020; margin-top: .5rem;
+      letter-spacing: .03em;
+    }
+
+    /* ── PANEL ── */
+    .panel {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 580px;
+    }
+
+    /* ── PROGRESS ── */
+    .progress {
+      display: flex; align-items: center;
+      justify-content: center; margin-bottom: 2.5rem;
+    }
+
+    .p-step {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 6px;
+    }
+
+    .p-circle {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: .5px solid rgba(212,168,60,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 500; color: #4a3318;
+      transition: all .4s;
+      background: rgba(212,168,60,0.04);
+    }
+
+    .p-circle.active { border-color: #d4a83c; color: #d4a83c; background: rgba(212,168,60,0.1); }
+    .p-circle.done   { border-color: #a07830; color: #a07830; background: rgba(212,168,60,0.08); }
+
+    .p-label {
+      font-size: 10px; letter-spacing: .1em;
+      color: #4a3318; text-transform: uppercase;
+      transition: color .4s;
+    }
+
+    .p-label.active { color: #a07830; }
+
+    .p-line {
+      width: 60px; height: .5px;
+      background: rgba(212,168,60,0.12);
+      margin-bottom: 22px;
+      transition: background .4s;
+    }
+
+    .p-line.done { background: rgba(212,168,60,0.4); }
+
+    /* ── STAGES ── */
+    .stage { display: none; animation: fadeUp .35s ease both; }
+    .stage.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── STAGE 1 — ÁREA ── */
+    .area-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .area-card {
+      background: rgba(18,13,6,0.7);
+      border: .5px solid rgba(212,168,60,0.15);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      cursor: pointer;
+      transition: background .25s, border-color .25s, transform .2s;
+      text-align: center;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 12px;
+    }
+
+    .area-card:hover {
+      background: rgba(212,168,60,0.07);
+      border-color: rgba(212,168,60,0.4);
+      transform: translateY(-3px);
+    }
+
+    .area-icon { font-size: 2rem; line-height: 1; }
+
+    .area-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600;
+      color: #e8cb72;
+    }
+
+    .area-desc {
+      font-size: 12px; font-weight: 300;
+      color: #6b4f22; line-height: 1.5;
+    }
+
+    /* ── STAGE 2 — FORM ── */
+    .form-wrap {
+      background: rgba(14,10,4,0.8);
+      border: .5px solid rgba(212,168,60,0.15);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .area-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(212,168,60,0.08);
+      border: .5px solid rgba(212,168,60,0.2);
+      border-radius: 20px; padding: .3rem .8rem;
+      font-size: 11px; color: #a07830;
+      letter-spacing: .08em; margin-bottom: 1.5rem;
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 400;
+      color: #d4c070; margin-bottom: .3rem;
+    }
+
+    .form-hint {
+      font-size: 12px; font-weight: 300;
+      color: #5a4020; margin-bottom: 1.75rem;
+      line-height: 1.5;
+    }
+
+    .field-wrap { position: relative; margin-bottom: 1.25rem; }
+
+    .field-wrap input,
+    .field-wrap textarea {
+      width: 100%;
+      background: rgba(212,168,60,0.04);
+      border: .5px solid rgba(212,168,60,0.18);
+      border-radius: 10px;
+      padding: .85rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; color: #e0c870;
+      outline: none;
+      transition: border-color .2s, background .2s;
+      resize: none;
+    }
+
+    .field-wrap input::placeholder,
+    .field-wrap textarea::placeholder { color: transparent; }
+
+    .field-label {
+      position: absolute; top: .85rem; left: 1rem;
+      font-size: 13px; color: #5a4020;
+      pointer-events: none;
+      transition: all .2s;
+    }
+
+    .field-wrap input:focus,
+    .field-wrap textarea:focus {
+      border-color: rgba(212,168,60,0.45);
+      background: rgba(212,168,60,0.07);
+    }
+
+    .field-wrap input:focus + .field-label,
+    .field-wrap input:not(:placeholder-shown) + .field-label,
+    .field-wrap textarea:focus + .field-label,
+    .field-wrap textarea:not(:placeholder-shown) + .field-label {
+      top: -.55rem; left: .75rem;
+      font-size: 10px; color: #a07830;
+      letter-spacing: .08em;
+      background: #0e0a04;
+      padding: 0 4px; border-radius: 3px;
+    }
+
+    .field-opt { font-size: 10px; color: #3a2c18; margin-left: 4px; }
+
+    .field-wrap textarea { min-height: 100px; line-height: 1.6; }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #c49830, #8a6220);
+      border: none; border-radius: 10px;
+      padding: .9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; font-weight: 500;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: #080603; cursor: pointer;
+      transition: opacity .2s, transform .15s;
+      margin-top: .5rem; position: relative; overflow: hidden;
+    }
+
+    .submit-btn:hover   { opacity: .9; transform: translateY(-1px); }
+    .submit-btn:active  { transform: scale(.98); }
+    .submit-btn::after  {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent);
+      pointer-events: none;
+    }
+
+    .err {
+      font-size: 11px; color: #c04040;
+      margin-top: 4px; display: none;
+    }
+
+    /* ── STAGE 3 — RESULT ── */
+    .result-wrap {
+      background: rgba(14,10,4,0.8);
+      border: .5px solid rgba(212,168,60,0.18);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .result-line {
+      width: 32px; height: .5px;
+      background: rgba(212,168,60,0.4);
+      margin: 0 auto 1.5rem;
+    }
+
+    .result-msg {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400;
+      color: #e8cb72; line-height: 1.5;
+      margin-bottom: .75rem;
+    }
+
+    .result-sub {
+      font-size: 12px; font-weight: 300;
+      color: #6b4f22; line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .channel-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin-bottom: 1.5rem;
+    }
+
+    .ch-btn {
+      background: rgba(212,168,60,0.05);
+      border: .5px solid rgba(212,168,60,0.18);
+      border-radius: 12px; padding: .85rem .5rem;
+      cursor: pointer; transition: all .2s;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 6px;
+    }
+
+    .ch-btn:hover {
+      background: rgba(212,168,60,0.12);
+      border-color: rgba(212,168,60,0.4);
+      transform: translateY(-2px);
+    }
+
+    .ch-icon { font-size: 1.3rem; }
+    .ch-label { font-size: 11px; font-weight: 500; color: #c9a040; letter-spacing: .05em; }
+    .ch-desc  { font-size: 10px; font-weight: 300; color: #5a4020; }
+
+    /* ── HELPERS ── */
+    .back-row { display: flex; margin-bottom: 1.25rem; }
+
+    .back-btn {
+      background: none; border: none;
+      font-size: 11px; color: #4a3318;
+      cursor: pointer; letter-spacing: .06em;
+      display: flex; align-items: center; gap: 4px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .back-btn:hover { color: #a07830; }
+
+    .restart-btn {
+      background: none; border: none;
+      font-size: 11px; color: #3a2c18;
+      cursor: pointer; letter-spacing: .1em;
+      text-transform: uppercase;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: .5rem;
+    }
+
+    .restart-btn:hover { color: #6b4f22; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .area-cards { grid-template-columns: 1fr; }
+      .channel-options { grid-template-columns: 1fr 1fr; }
+      .title { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">NexGold — Atendimento especializado</div>
+    <h1 class="title">Inicie seu atendimento<br>com a <span>NexGold</span></h1>
+    <p class="subtitle">Vamos entender o que você precisa e te direcionar para a equipe certa.</p>
+  </div>
+
+  <div class="panel">
+
+    <!-- PROGRESS BAR -->
+    <div class="progress">
+      <div class="p-step">
+        <div class="p-circle active" id="pc0">1</div>
+        <div class="p-label active" id="pl0">Área</div>
+      </div>
+      <div class="p-line" id="pl-line0"></div>
+      <div class="p-step">
+        <div class="p-circle" id="pc1">2</div>
+        <div class="p-label" id="pl1">Contexto</div>
+      </div>
+      <div class="p-line" id="pl-line1"></div>
+      <div class="p-step">
+        <div class="p-circle" id="pc2">3</div>
+        <div class="p-label" id="pl2">Direcionamento</div>
+      </div>
+    </div>
+
+    <!-- ETAPA 1 -->
+    <div class="stage active" id="s1">
+      <div class="area-cards">
+        <div class="area-card" onclick="selectArea('marketing','🚀','Marketing','Estratégia, tráfego e crescimento')">
+          <div class="area-icon">🚀</div>
+          <div class="area-name">Marketing</div>
+          <div class="area-desc">Estratégia, tráfego e crescimento</div>
+        </div>
+        <div class="area-card" onclick="selectArea('dev','💻','Desenvolvimento','Sistemas, IA e soluções sob medida')">
+          <div class="area-icon">💻</div>
+          <div class="area-name">Desenvolvimento</div>
+          <div class="area-desc">Sistemas, IA e soluções sob medida</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ETAPA 2 -->
+    <div class="stage" id="s2">
+      <div class="back-row">
+        <button class="back-btn" onclick="goTo(1)">← voltar</button>
+      </div>
+      <div class="form-wrap">
+        <div class="area-badge" id="badge"></div>
+        <div class="form-title">Conte um pouco sobre o seu projeto</div>
+        <div class="form-hint" id="form-hint">Quanto mais contexto, mais preciso será o nosso atendimento.</div>
+
+        <div class="field-wrap">
+          <input type="text" id="f-empresa" placeholder=" " />
+          <label class="field-label">Nome da empresa</label>
+          <div class="err" id="err-empresa">Campo obrigatório</div>
+        </div>
+
+        <div class="field-wrap">
+          <input type="text" id="f-nome" placeholder=" " />
+          <label class="field-label">Seu nome <span class="field-opt">(opcional)</span></label>
+        </div>
+
+        <div class="field-wrap">
+          <textarea id="f-desc" placeholder=" "></textarea>
+          <label class="field-label">Descreva o que você quer alcançar ou resolver</label>
+          <div class="err" id="err-desc">Conte um pouco mais sobre seu objetivo</div>
+        </div>
+
+        <button class="submit-btn" onclick="submitForm()">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- ETAPA 3 -->
+    <div class="stage" id="s3">
+      <div class="back-row">
+        <button class="back-btn" onclick="goTo(2)">← voltar</button>
+      </div>
+      <div class="result-wrap">
+        <div class="result-line"></div>
+        <div class="result-msg" id="result-msg"></div>
+        <div class="result-sub" id="result-sub"></div>
+        <div class="channel-options">
+          <div class="ch-btn" onclick="handleChannel('whatsapp')">
+            <div class="ch-icon">💬</div>
+            <div class="ch-label">WhatsApp</div>
+            <div class="ch-desc">Resposta rápida</div>
+          </div>
+          <div class="ch-btn" onclick="handleChannel('email')">
+            <div class="ch-icon">✉️</div>
+            <div class="ch-label">E-mail</div>
+            <div class="ch-desc">Documentado</div>
+          </div>
+          <div class="ch-btn" onclick="handleChannel('aguardar')">
+            <div class="ch-icon">⏳</div>
+            <div class="ch-label">Aguardar</div>
+            <div class="ch-desc">Entraremos em contato</div>
+          </div>
+        </div>
+        <button class="restart-btn" onclick="restart()">recomeçar do início</button>
+      </div>
+    </div>
+
+  </div><!-- /panel -->
+</div><!-- /wrap -->
+
+<script>
+  let chosen = { area: null, areaName: null, empresa: null, nome: null, desc: null };
+
+  function selectArea(area, icon, name, desc) {
+    chosen.area = area;
+    chosen.areaName = name;
+    document.getElementById('badge').textContent = icon + ' ' + name;
+    const hints = {
+      marketing: 'Qual estratégia, canal ou desafio de crescimento você quer resolver?',
+      dev:       'Que sistema, automação ou solução você tem em mente?'
+    };
+    document.getElementById('form-hint').textContent = hints[area];
+    goTo(2);
+  }
+
+  function goTo(step) {
+    document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+    document.getElementById('s' + step).classList.add('active');
+
+    [0, 1, 2].forEach(i => {
+      const circle = document.getElementById('pc' + i);
+      const label  = document.getElementById('pl' + i);
+      circle.classList.remove('active', 'done');
+      label.classList.remove('active');
+
+      if (i < step - 1) {
+        circle.classList.add('done');
+        circle.textContent = '✓';
+      } else {
+        circle.textContent = i + 1;
+      }
+
+      if (i === step - 1) {
+        circle.classList.add('active');
+        label.classList.add('active');
+      }
+
+      const line = document.getElementById('pl-line' + i);
+      if (line) line.classList.toggle('done', i < step - 1);
+    });
+  }
+
+  function submitForm() {
+    const empresa = document.getElementById('f-empresa').value.trim();
+    const desc    = document.getElementById('f-desc').value.trim();
+
+    document.getElementById('err-empresa').style.display = empresa ? 'none' : 'block';
+    document.getElementById('err-desc').style.display    = desc.length >= 10 ? 'none' : 'block';
+
+    if (!empresa || desc.length < 10) return;
+
+    chosen.empresa = empresa;
+    chosen.nome    = document.getElementById('f-nome').value.trim();
+    chosen.desc    = desc;
+
+    const msgs = {
+      marketing: 'Com base no que você descreveu, nossa equipe de marketing vai analisar seu caso e entrar em contato com uma proposta personalizada.',
+      dev:       'Com base no que você precisa, nossa equipe de desenvolvimento irá avaliar sua solicitação e retornar com as melhores alternativas.'
+    };
+    const subs = {
+      marketing: 'Estratégia, tráfego e crescimento — a equipe certa já foi notificada.',
+      dev:       'Sistemas, IA e soluções sob medida — seu briefing foi recebido com sucesso.'
+    };
+
+    document.getElementById('result-msg').textContent = msgs[chosen.area];
+    document.getElementById('result-sub').textContent = subs[chosen.area];
+
+    goTo(3);
+  }
+
+  function handleChannel(ch) {
+    // Substitua as URLs abaixo pelos seus canais reais
+    const actions = {
+      whatsapp: () => window.open('https://wa.me/55SEUNUMERO?text=Olá! Sou da empresa ' + encodeURIComponent(chosen.empresa || '') + ' e preciso de ajuda com ' + encodeURIComponent(chosen.areaName || ''), '_blank'),
+      email:    () => window.open('mailto:contato@nexgold.com.br?subject=Atendimento ' + encodeURIComponent(chosen.areaName || '') + '&body=Empresa: ' + encodeURIComponent(chosen.empresa || '') + '%0ADescrição: ' + encodeURIComponent(chosen.desc || ''), '_blank'),
+      aguardar: () => alert('Perfeito! Entraremos em contato em breve.')
+    };
+    if (actions[ch]) actions[ch]();
+  }
+
+  function restart() {
+    chosen = { area: null, areaName: null, empresa: null, nome: null, desc: null };
+    ['f-empresa', 'f-nome', 'f-desc'].forEach(id => document.getElementById(id).value = '');
+    ['err-empresa', 'err-desc'].forEach(id => document.getElementById(id).style.display = 'none');
+    goTo(1);
+  }
+
+  goTo(1);
+</script>
+
+</body>
+</html>
